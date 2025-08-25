@@ -1,0 +1,944 @@
+/* User-select: none for your main content areas and images */
+body, .main-content, .hero-section, .solar-system, img {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+img {
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+
+/* Navigation CSS starts from here */
+
+:root {
+  --nav-bg: #11161ff2; /* cyberpunk dark */
+  --nav-accent: #5affec;
+  --nav-link: #fff;
+  --nav-link-hover: #5affec;
+}
+
+.main-nav {
+  width: 100vw;
+  position: fixed;
+  z-index: 20;
+  top: 0; left: 0;
+  background: var(--nav-bg);
+  box-shadow: 0 2px 24px #24dacb33;
+}
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 74px;
+  margin: 0 auto;
+  padding: 0 7%;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.22rem;
+  color: var(--nav-link);
+  letter-spacing: 0.015em;
+  gap: 0.6em;
+}
+.nav-logo img {
+  width: 34px; height: 34px; border-radius: 100%;
+  box-shadow: 0 0 12px #43eaffb5;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2.6em;
+  margin: 0; padding: 0;
+}
+.nav-links li a {
+  color: var(--nav-link);
+  text-decoration: none;
+  font-size: 1.12rem;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+.nav-links li a:hover,
+.nav-links li a:focus {
+  color: var(--nav-link-hover);
+}
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  margin-left: 2em;
+}
+.nav-toggle span {
+  width: 28px; height: 3px;
+  background: var(--nav-accent);
+  border-radius: 2px;
+  display: block;
+}
+@media (max-width: 900px) {
+  .nav-inner { height: 56px; }
+  .nav-links li a { font-size: 1rem; }
+  .nav-logo { font-size: 1rem; }
+  .nav-logo img { width: 28px; height: 28px; }
+}
+@media (max-width: 700px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+/* Overlay mobile menu */
+.nav-overlay {
+  position: fixed;
+  top: 0; right: -100vw;
+  width: 100vw; height: 100vh;
+  background: var(--nav-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  transition: right 0.34s cubic-bezier(.61,-0.08,.47,1.29), opacity 0.18s;
+  z-index: 30;
+  padding-top: 30px;
+  overflow-x: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-overlay.active {
+  right: 0;
+  opacity: 1;
+  pointer-events: auto;
+}
+.nav-overlay .nav-close {
+  background: none;
+  color: var(--nav-link);
+  font-size: 2.7rem;
+  border: none;
+  cursor: pointer;
+  margin: 9px 28px 27px 0;
+  align-self: flex-end;
+  line-height: 1;
+  transition: color 0.15s;
+  z-index: 40;
+}
+.nav-overlay .nav-close:hover {
+  color: var(--nav-accent);
+}
+.nav-overlay ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 4vw;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5em;
+  align-items: flex-end;
+  margin-top: 62px;
+}
+.nav-overlay ul li a {
+  color: var(--nav-link);
+  font-weight: 700;
+  font-size: 2.1rem;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  transition: color 0.14s;
+  padding: 7px 0;
+}
+.nav-overlay ul li a:hover,
+.nav-overlay ul li a:focus {
+  color: var(--nav-accent);
+}
+@media (max-width: 460px) {
+  .nav-overlay ul li a { font-size: 1.15rem; }
+  .nav-inner { padding: 0 2vw; }
+}
+
+/* Optional: support for smooth scrolling where not native */
+html { scroll-behavior: smooth; }
+
+/* Navigation CSS ends here */
+
+/*----------------------------------------------------------------*/
+
+/* Hero section CSS starts from here */
+
+body {
+    background: #10131A;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+}
+
+.hero {
+    display: flex;
+    flex-direction: row;
+    /* align-items: center; */
+    justify-content: center;
+    /* height: 100dvh; */
+    gap: 10%;
+    align-content: center;
+    padding: 12% 7% 8% 7%;
+}
+
+.intro{
+    width: 50%;
+}
+
+.intro h1 {
+    font-size: 3.5rem;
+    font-weight: 500;
+    margin: 0 0 0.2em 0;
+    line-height: 1.15;
+}
+
+.intro h1 span {
+    font-weight: bold;
+}
+
+.intro h2 {
+    font-size: 1.8rem;
+    color: #bafff1;
+    font-weight: 500;
+    margin-bottom: 1em;
+}
+
+.intro p {
+    color: #e3e3e3;
+    font-size: 1.2rem;
+    margin-bottom: 2em;
+}
+
+.buttons button {
+    margin-right: 1em;
+    padding: 0.65em 1.3em;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.18s;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.view {
+    background: transparent;
+    border: 2px solid #5affec;
+}
+
+.view:hover {
+    background: #11171d;
+}
+
+.work-view{
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.work-view:hover{
+    color: #5affec;
+}
+
+.contact {
+    background: #19202a;
+    color: #fff;
+    border: 2px solid #19202a;
+}
+
+.contact:hover {
+    background: #22242a;
+    color: #5affec;
+}
+
+.intro-right{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.solar-system {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    min-width: 220px;
+    min-height: 220px;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid #00d0ff3b;
+    border-radius: 50%;
+    animation: rotate 20s linear infinite;
+}
+
+.orbit1 { width: 200px; height: 200px; top: 100px; left: 100px; animation-duration: 20s; }
+.orbit2 { width: 300px; height: 300px; top: 50px; left: 50px; animation-duration: 20s; }
+.orbit3 { width: 400px; height: 400px; top: 0px; left: 0px; animation-duration: 20s; }
+
+.planet {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255,255,255,0.2);
+}
+
+.center-wordpress {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #00cfff;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px #00cfff;
+}
+
+.center-wordpress .wordpress {
+    width: 75px; height: 75px; filter: drop-shadow(0 0 10px #bafff1);
+}
+
+/* Specific planet styles */
+.html {
+    background: #a44d0f;
+    box-shadow: 0 0 30px #ff9500;
+    transform: translate(-50%, -50%) rotate(0deg) translateX(60px);
+    border-radius: 50%;
+    width: 58px; height: 58px;
+    top: 50%; left: 70%;
+    display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.18s;
+    z-index: 1;
+    border: 2px solid #fdec28;
+}
+.php {
+    background: #421a62;
+    box-shadow: 0 0 30px #d946ef;
+    transform: translate(-50%, -50%) rotate(270deg) translateX(100px);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    width: 58px; height: 58px;
+    display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.18s;
+    z-index: 1;
+    border: 2px solid #fdafff;
+}
+.mysql {
+    background: #026d71;
+    box-shadow: 0 0 30px #34d399;
+    transform: translate(-50%, -50%) rotate(45deg) translateX(160px);
+    border-radius: 50%;
+    top: 50%; left: 67%;
+    width: 65px; height: 65px;
+    display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.18s;
+    z-index: 1;
+    border: 2px solid #7af3ff;
+}
+.css {
+    background: #006a85;
+    box-shadow: 0 0 30px #00cfff;
+    transform: translate(-50%, -50%) rotate(180deg) translateX(140px);
+    border-radius: 50%;
+    width: 58px; height: 58px;
+    display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.18s;
+    z-index: 1;
+    border: 2px solid #2beefe;
+}
+.js {
+    background: #8d0046;
+    box-shadow: 0 0 30px #f43f5e;
+    transform: translate(-50%, -50%) rotate(90deg) translateX(180px);
+    border-radius: 50%;
+    top: 50%; left: 30%;
+    width: 58px; height: 58px;
+    display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.18s;
+    z-index: 1;
+    border: 2px solid #ff5dfb;
+}
+
+@keyframes rotate {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Hero section mobile Responsive */
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        gap: 60px;
+        height: auto;
+        padding: 30% 4% 10% 4%;
+        text-align: center;
+    }
+
+    .intro {
+        width: 100%;
+    }
+
+    .intro h1 {
+        font-size: 3rem;
+    }
+
+    .intro h2 {
+        font-size: 1.5rem;
+    }
+
+    .intro p {
+        font-size: 1.1rem;
+        width: 100%;
+    }
+
+    .intro-right{
+        width: 100%;
+    }
+
+    .buttons button{
+        gap: 20px;
+    }
+
+    .solar-system {
+        width: 300px;
+        height: 300px;
+        margin: 0 auto;
+    }
+
+    .center-wordpress {
+        width: 60px;
+        height: 60px;
+        top: 47%; left: 47%;
+    }
+
+    .center-wordpress .wordpress {
+        width: 50px;
+        height: 50px;
+    }
+
+    .planet {
+        width: 45px;
+        height: 45px;
+        font-size: 0.7rem;
+    }
+
+    .orbit1 { width: 130px; height: 130px; top: 75px; left: 75px; }
+    .orbit2 { width: 190px; height: 190px; top: 45px; left: 45px; }
+    .orbit3 { width: 250px; height: 250px; top: 15px; left: 15px; }
+
+    .html {
+        top: 50%; left: 95%;
+    }
+    .php {
+        top: 50%; left: 45%;
+    }
+    .mysql {
+        top: 50%; left: 15%;
+    }
+    .css {
+        top: 50%; left: 80%;
+    }
+    .js {
+        top: 10%; left: 30%;
+    }
+}
+
+/*Hero section CSS ends here*/
+
+/*----------------------------------------------------------------*/
+
+/*About section CSS starts from here*/
+
+.about-section {
+  padding: 4% 7%;
+}
+
+.about-content {
+    width: 50%;
+    margin: auto;
+    align-items: center;
+    padding: 2% 0;
+}
+
+.about-content h2 {
+    font-size: 2.5rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: #4fd1fe;
+    text-align: center;
+    margin-top: 0;
+}
+
+.about-content p {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: #cccccc;
+    text-align: center;
+}
+
+.about-wrapper {
+  display: flex;
+  margin: 0 auto;
+  gap: 100px;
+}
+
+.about-left {
+    width: 50%;
+}
+
+.about-left h2 {
+    font-size: 2rem;
+    color: #4fd1fe;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.about-left p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+.about-left .sec-2{
+    margin-top: 5%;
+}
+
+.about-left .about-contact {
+    padding: 12px 24px;
+    background: transparent;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    border: 2px solid #5affec;
+    transition: background 0.3s;
+}
+
+.about-left .about-contact:hover {
+    background: #11171d;
+    color: #5affec;
+}
+
+.about-right {
+    width: 50%;
+}
+
+.about-right h3 {
+    font-size: 2rem;
+    color: #4fd1fe;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill-badge {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #ccc;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.skill-badge:hover {
+    background: #4fd1fe;
+    color: #000;
+    cursor: default;
+}
+
+/* About section mobile Responsive */
+
+@media (max-width: 768px) {
+    .about-section {
+        padding: 15% 4%;
+    }
+
+    .about-content {
+        width: 100%;
+        padding-bottom: 8%;
+    }
+
+    .about-content p{
+        font-size: 1rem;
+    }
+
+    .about-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        height: auto;
+    }
+
+    .about-left, .about-right {
+        width: 100%;
+        text-align: center;
+    }
+
+    .about-left h2,
+    .about-right h3 {
+        font-size: 1.4rem;
+        text-align: left;
+    }
+
+    .about-left p {
+        font-size: 1rem;
+        text-align: left;
+    }
+
+    .about-left .sec-2{
+        margin-top: 10%;
+    }
+
+    .about-left .about-contact {
+        font-size: 0.95rem;
+        padding: 10px 20px;
+    }
+
+    .skills-grid {
+        justify-content: left;
+    }
+
+    .skill-badge {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+}
+
+/* About section CSS ends */
+
+/*----------------------------------------------------------------*/
+
+/*Recent Works section CSS starts from here*/
+
+.recent-works-section {
+  color: #fff;
+  padding: 4% 10%;
+}
+
+.recent-works-container {
+    margin: 0 auto;
+    text-align: center;
+    margin: auto;
+    align-items: center;
+}
+
+.recent-works-container-block{
+    width: 60%;
+    align-items: center;
+    margin: auto;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.section-subtitle {
+  font-size: 1.2rem;
+  color: #cccccc;
+  margin-bottom: 50px;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.work-card {
+  background: #151922;
+  border: 1px solid #1f1f1f;
+  padding: 40px 20px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.work-card:hover {
+  background: #19222e;
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(80, 255, 255, 0.1);
+}
+
+.work-logo img {
+  max-height: 80px;
+  margin-bottom: 20px;
+}
+
+.work-info h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #ffffff;
+}
+
+.work-info a {
+  font-size: 0.95rem;
+  color: #5affec;
+  text-decoration: none;
+}
+
+.work-info a:hover {
+  text-decoration: underline;
+}
+
+.view-all-wrapper {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.view-all-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid #5affec;
+  background: transparent;
+  color: #ffffff;
+  font-size: 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.view-all-btn:hover {
+  background: #11171d;
+  color: #5affec;
+}
+
+/* Recent Works section mobile Responsive */
+@media (max-width: 600px) {
+    .recent-works-section {
+        padding: 15% 4%;
+    }
+
+    .recent-works-container-block{
+        width: 100%;
+    }
+
+    .works-grid {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 30px;
+    }
+
+    .work-card {
+        padding: 30px 16px;
+    }
+}
+
+/* Recent Works section CSS ends here */
+
+/*----------------------------------------------------------------*/
+
+/* Contact Us section CSS starts from here */
+
+.contact-info-section {
+  background: #10131a;
+  color: #ccc;
+  padding: 4% 10%;
+}
+
+.contact-info-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.contact-left {
+  flex: 1 1 400px;
+  text-align: center;
+}
+
+.contact-left img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.contact-right {
+  flex: 1 1 400px;
+}
+
+.contact-right h2 {
+  font-size: 2.8rem;
+  color: #4fd1fe;
+  margin-bottom: 20px;
+}
+
+.contact-right p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  color: #ccc;
+}
+
+.contact-details .detail {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.contact-details .detail a {
+  color: #5affec;
+  text-decoration: none !important;
+}
+
+.contact-details .detail a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .contact-info-section{
+    padding: 15% 4%;
+  }
+
+  .contact-info-wrapper {
+    text-align: center;
+    gap: 30px;
+  }
+
+  .contact-right h2 {
+    font-size: 2rem;
+  }
+
+  .contact-details .detail {
+    font-size: 1rem;
+  }
+}
+
+/* Contact us section CSS ends here */
+
+/*----------------------------------------------------------------*/
+
+/* Footer section CSS starts from here */
+
+.main-footer {
+  background: rgba(17,22,31, 0.95); /* Matches nav and site background */
+  padding: 0;
+  border-top: 1.5px solid #222d37;
+  font-size: 1rem;
+  color: #bafff1;
+  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 10;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto;
+  padding: 1.2em 10%;
+  gap: 2em;
+}
+.footer-left {
+  font-weight: 500;
+  font-size: 1rem;
+  color: #fff;
+  opacity: 0.8;
+  letter-spacing: 0.01em;
+}
+.footer-right {
+  display: flex;
+  gap: 1.2em;
+}
+.footer-social {
+  color: #5affec;
+  background: #23253a;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.17s, color 0.17s, box-shadow 0.17s;
+  box-shadow: 0 0 12px #4fd1fe44;
+  font-size: 1.13em;
+}
+.footer-social:hover,
+.footer-social:focus {
+  background: #111e1d;
+  color: #fff;
+  box-shadow: 0 0 24px #5affec88;
+  outline: none;
+}
+
+.whatsapp-icon{
+  fill: #ffffff;
+}
+
+@media (max-width: 700px) {
+  .footer-inner {
+    flex-direction: column;
+    gap: 1em;
+    padding: 10% 4%;
+  }
+  .footer-right {
+    align-self: center;
+    gap: 1em;
+  }
+  .footer-left {
+    font-size: 0.98rem;
+    margin-bottom: 0.45em;
+  }
+}
+
+
+/* Footer section CSS ends here */
